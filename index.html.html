@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>شادن أكرم حسين العمري | خريجة تخصص تكنولوجيا المعلومات IT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* جميع الأنماط (CSS) كما هي دون تغيير - تم حذفها للاختصار ولكنها موجودة في الكود الأصلي */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-color: #ffffff; --surface-color: #f8f9ff; --text-color: #1e1e2f;
+      --text-light: #4a4a6a; --primary: #6c5ce7; --primary-dark: #5a4bcf;
+      --border-color: #e2e8f0; --card-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      --transition: all 0.3s ease;
+    }
+    body.dark { --bg-color: #0f172a; --surface-color: #1e293b; --text-color: #f1f5f9; --text-light: #cbd5e1; --border-color: #334155; }
+    body { font-family: 'Poppins', 'Cairo', sans-serif; background: var(--bg-color); color: var(--text-color); transition: var(--transition); scroll-behavior: smooth; }
+    .navbar { position: sticky; top: 0; background: var(--bg-color); backdrop-filter: blur(12px); z-index: 100; padding: 1rem 2rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.2rem; background: linear-gradient(135deg, var(--primary), #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text-color); font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+    .lang-toggle, .dark-toggle { background: var(--surface-color); border: 1px solid var(--border-color); cursor: pointer; font-size: 0.9rem; padding: 0.4rem 1rem; border-radius: 40px; color: var(--text-color); font-weight: 500; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; }
+    section { margin-bottom: 4rem; }
+    .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 2rem; position: relative; display: inline-block; }
+    .section-title:after { content: ''; position: absolute; bottom: -10px; right: 0; width: 60%; height: 4px; background: var(--primary); border-radius: 4px; }
+    .spec-grid { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .spec-accordion { background: var(--surface-color); border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); }
+    .spec-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; cursor: pointer; background: var(--surface-color); }
+    .spec-header:hover { background: rgba(108, 92, 231, 0.05); }
+    .spec-title { font-size: 1.4rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 12px; margin: 0; }
+    .spec-title i { font-size: 1.6rem; }
+    .toggle-icon { font-size: 1.3rem; color: var(--primary); transition: transform 0.3s; }
+    .spec-header.active .toggle-icon { transform: rotate(180deg); }
+    .spec-content { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1); padding: 0 2rem; }
+    .spec-content.show { max-height: 3000px; padding: 0 2rem 2rem 2rem; }
+    .projects-container { display: flex; flex-direction: column; gap: 2rem; margin-top: 1rem; }
+    .project-detailed { display: flex; flex-wrap: wrap; gap: 1.5rem; background: var(--bg-color); border-radius: 20px; padding: 1.5rem; border: 1px solid var(--border-color); transition: transform 0.2s; }
+    .project-detailed:hover { transform: translateX(5px); }
+    .project-detailed img { width: 250px; height: 180px; object-fit: cover; border-radius: 16px; }
+    .project-details { flex: 1; }
+    .project-details h4 { font-size: 1.3rem; font-weight: 700; color: var(--primary); margin-bottom: 0.8rem; }
+    .project-details p { line-height: 1.8; color: var(--text-light); margin-bottom: 0.8rem; }
+    .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; min-height: 85vh; }
+    .hero-content h1 { font-size: 3rem; font-weight: 800; }
+    .typing { font-size: 1.6rem; color: var(--primary); font-weight: 600; margin: 0.5rem 0 1rem; min-height: 70px; }
+    .hero-image img { width: 260px; height: 260px; object-fit: cover; border-radius: 50%; box-shadow: 0 20px 30px -10px rgba(108, 92, 231, 0.3); border: 4px solid var(--primary); }
+    .btn { display: inline-block; background: var(--primary); color: white; padding: 0.7rem 1.8rem; border-radius: 40px; text-decoration: none; font-weight: 600; margin-top: 1rem; border: none; cursor: pointer; }
+    .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .gallery-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 20px; cursor: pointer; }
+    .party-card { background: linear-gradient(135deg, var(--primary), #a855f7); color: white; padding: 2rem; border-radius: 40px; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; }
+    .countdown { font-size: 1.6rem; font-weight: 800; background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 50px; display: inline-block; margin-top: 1rem; }
+    .contact-icons { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 1.3rem; }
+    .contact-icons a { color: var(--text-color); transition: color 0.2s; }
+    .contact-icons a:hover { color: var(--primary); }
+    .back-to-top { position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; opacity: 0; visibility: hidden; }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+    footer { text-align: center; padding: 1.5rem; border-top: 1px solid var(--border-color); margin-top: 2rem; }
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; }
+    .modal img { max-width: 90%; max-height: 80%; border-radius: 20px; }
+    .close-modal { position: absolute; top: 20px; right: 35px; color: white; font-size: 40px; cursor: pointer; }
+    .surprise-box { margin-top: 1rem; padding: 1rem; background: var(--primary); color: white; border-radius: 40px; text-align: center; display: inline-block; }
+    @media (max-width: 768px) { .project-detailed { flex-direction: column; } .project-detailed img { width: 100%; } .spec-header { padding: 1rem 1.2rem; } .spec-title { font-size: 1.1rem; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">شادن أكرم حسين العمري | IT Graduate</div>
+  <div class="nav-links">
+    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="#projects" data-ar="التخصصات" data-en="Specializations">التخصصات</a>
+    <a href="#gallery" data-ar="معرض الصور" data-en="Gallery">معرض الصور</a>
+    <a href="#party" data-ar="الحفل" data-en="Party">الحفل</a>
+    <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+    <button id="langToggle" class="lang-toggle"><i class="fas fa-globe"></i> EN</button>
+    <button id="darkModeToggle" class="dark-toggle"><i class="fas fa-moon"></i></button>
+  </div>
+</nav>
+
+<main>
+  <section id="home" class="container">
+    <div class="hero">
+      <div class="hero-content" data-aos="fade-right">
+        <h1 id="nameTitle">شادن العمري | Shaden Al-omari</h1>
+        <div class="typing"></div>
+        <p id="bioText" style="margin: 1rem 0;">حاصلة على شهادة دبلوم Pearson BTEC International المستوى 3 في تكنولوجيا المعلومات</p>
+        <a href="#projects" class="btn" id="exploreBtn">✨ استكشف تخصصاتي</a>
+        <a href="#contact" class="btn btn-outline" id="contactBtn" style="margin-right: 1rem;">📄 تواصل معي</a>
+        <button id="surpriseBtn" class="btn" style="background: #a855f7; margin-right: 1rem;">🎁 مفاجأة</button>
+        <div id="surpriseMessage" style="margin-top: 1rem;"></div>
+      </div>
+      <div class="hero-image" data-aos="fade-left">
+        <img src="sha1.png" alt="Shaden profile" onerror="this.src='https://randomuser.me/api/portraits/women/68.jpg'">
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container">
+    <h2 class="section-title" id="projectsTitle">📂 تخصصاتي | My Specializations</h2>
+    <div class="spec-grid" id="specGridContainer"></div>
+  </section>
+
+  <section id="gallery" class="container">
+    <h2 class="section-title" id="galleryTitle">📸 معرض الذكريات | Memories Gallery</h2>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <section id="party" class="container">
+    <h2 class="section-title" id="partyTitle">🎉 حفل التخرج | Grad Party 2026</h2>
+    <div class="party-card" data-aos="flip-up">
+      <div class="party-details">
+        <p><i class="fas fa-calendar-alt"></i> <strong id="dateLabel">التاريخ:</strong> 21 مايو 2026</p>
+        <p><i class="fas fa-clock"></i> <strong id="timeLabel">الوقت:</strong> 9:00 صباحاً</p>
+        <p><i class="fas fa-map-marker-alt"></i> <strong id="venueLabel">المكان:</strong> مدرسة دير يوسف الثانوية الشاملة المختلطة</p>
+        <div class="countdown" id="countdownTimer">جاري التحميل...</div>
+      </div>
+      <div style="flex:1;">
+        <iframe width="100%" height="200" style="border:0; border-radius: 20px;" loading="lazy" src="https://maps.app.goo.gl/1t5atBLx1D29WR6y5"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <h2 class="section-title" id="contactTitle">📫 تواصل معي | Connect with Me</h2>
+    <div class="contact-icons" data-aos="fade-up">
+      <a href="#" id="linkedinLink"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="footerText">© 2026 شادن العمري — خريجة تقنية معلومات. صُمم بحب 💜 للاحتفاء بالتخرج.</p>
+</footer>
+
+<a href="#" id="backToTop" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+<div id="lightboxModal" class="modal">
+  <span class="close-modal">&times;</span>
+  <img id="modalImg" src="">
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+
+  // ========== 10 SPECIALIZATIONS with LONG descriptions ==========
+  const specializations = [
+    { id: "mis", nameAr: "📊 نظم المعلومات", nameEn: "📊 Information Systems", icon: "fas fa-database",
+      projects: [
+        { img: "nnn.png", titleAr: " الهدف (أ): البنية التحتية والتقنيات الأساسية", titleEn: "Objective (A): Infrastructure and core technologies",
+          descAr: "يركز هذا الهدف على التأسيس التقني الشامل لشركة توركار فودز من خلال اختيار بنية تحتية متكاملة تلبي احتياجاتها التشغيلية والإنتاجية. يتناول العمل تحديد الأجهزة المكتبية والمحمولة والخوادم اللازمة لمعالجة البيانات وإدارة العمليات الزراعية واللوجستية، مدعومةً بحزمة من البرمجيات الأساسية مثل أنظمة قواعد البيانات (SQL)، وبرامج المحاسبة، ونظم إدارة المخزون. كما يغطي هذا الجانب تصميم شبكة اتصالات محلية وموسعة (LAN & WAN) تضمن تدفق البيانات بسلاسة وأمان بين الفروع والمزارع، والإنترنت والمواقع السحابية، بالإضافة إلى استشراف المستقبل عبر دمج التقنيات الناشئة مثل الذكاء الاصطناعي والتعلم الآلي للتنبؤ بالطلب وتحليل البيانات الكبيرة، وصولاً إلى إنشاء صفحة ويب رسمية للشركة لتعزيز الحضور الرقمي وبناء الثقة مع العملاء والموردين.",
+          descEn: "This objective focuses on the comprehensive technological establishment of Turkar Foods by selecting an integrated infrastructure that meets its operational and production needs. The work involves identifying the desktop and mobile devices and servers required for data processing and managing agricultural and logistical operations, supported by a suite of essential software such as SQL database systems, accounting software, and inventory management systems. This aspect also covers the design of a local area network (LAN) and wide area network (WAN) that ensures the smooth and secure flow of data between branches, farms, the internet, and cloud platforms. Furthermore, it includes anticipating future needs by integrating emerging technologies such as artificial intelligence and machine learning for demand forecasting and big data analysis, culminating in the creation of an official company website to enhance its digital presence and build trust with customers and suppliers.",
+           },
+        { img: "nn.png", titleAr: "الهدف (ب): إدارة واستخدام البيانات ونمذجتها", titleEn: "Objective (b): Data management, use, and modeling",
+          descAr: "يتمحور هذا الهدف حول كيفية تحويل البيانات الخام داخل توركار فودز إلى أصول استراتيجية تدعم اتخاذ القرار على المستويات التشغيلية، الإدارية، والاستراتيجية. يستعرض العمل طرق استخدام بيانات الموظفين، والعملاء، والإنتاج، والموردين وتحديد طبيعتها وتأثيراتها الإيجابية والسلبية على كفاءة الشركة. كما يقدم تحليلاً عميقاً لأساليب جمع البيانات (كالاستبيانات، والملاحظة، والمقابلات) وطرق نمذجتها (مثل مخططات تدفق البيانات DFD، ونماذج الكيانات والعلاقات ERD) لضمان دقة وهيكلة المعلومات. ويتطرق الهدف أيضاً إلى استكشاف الطرق البديلة لنقل وتخزين البيانات (كالشبكات السحابية، وشبكات نظير إلى نظير P2P، وتقنيات الذكاء الاصطناعي للتنبؤ المالي والمبيعات) مع تبرير تلك الاختيارات لرفع الكفاءة وبناء ميزة تنافسية مستدامة.",
+          descEn: "This objective focuses on transforming raw data within Turkar Foods into strategic assets that support decision-making at the operational, managerial, and strategic levels. The work examines how employee, customer, production, and supplier data are used, identifying their nature and their positive and negative impacts on company efficiency. It also provides an in-depth analysis of data collection methods (such as surveys, observation, and interviews) and modeling techniques (such as Data Flow Diagrams (DFDs) and Entity-Relationship Models (ERDs)) to ensure the accuracy and structure of information. Furthermore, the objective explores alternative methods for data transfer and storage (such as cloud networks, peer-to-peer (P2P) networks, and AI-powered financial and sales forecasting) while justifying these choices for enhancing efficiency and building a sustainable competitive advantage.",
+           },
+        { img: "n.png", titleAr: "الهدف (ج): الأمن، الامتثال، والسياسات الأخلاقية والقانونية", titleEn: "Objective (C): Security, compliance, and ethical and legal policies",
+          descAr: "يختص هذا الهدف بوضع إطار الحماية القانونية والأمنية والأخلاقية لبيانات ومعلومات توركار فودز وأصحاب المصلحة. يحلل العمل التهديدات الداخلية (كأخطاء الموظفين أو تسريب البيانات) والخارجية (كالبرمجيات الخبيثة، الفيروسات، وهجمات التصيد) ويصف الإجراءات التقنية والإدارية لتخفيفها (مثل التشفير، والجدران النارية، والنسخ الاحتياطي). كما يصيغ السياسات الأخلاقية والقانونية المنظمة لاستخدام التكنولوجيا والحد من السلوكيات غير المصرح بها، مع التركيز على الالتزام بالإرشادات المهنية ومدونات الممارسة العالمية، مثل معايير الجودة والأمن (ISO 27001, ISO 9001)، وإرشادات تيسير الوصول إلى محتوى الويب (WCAG 2.0)، ومعايير (W3C)، لضمان عمل الشركة في بيئة رقمية آمنة، عادلة، وشاملة.",
+          descEn: "This objective focuses on establishing a legal, security, and ethical framework for protecting the data and information of Turkar Foods and its stakeholders. The work analyzes internal threats (such as employee errors or data leaks) and external threats (such as malware, viruses, and phishing attacks) and describes the technical and administrative measures to mitigate them (such as encryption, firewalls, and backups). It also formulates ethical and legal policies governing the use of technology and limiting unauthorized behavior, emphasizing adherence to professional guidelines and global codes of practice, such as quality and security standards (ISO 27001, ISO 9001), the Web Content Accessibility Guidelines (WCAG 2.0), and W3C standards, to ensure the company operates in a secure, fair, and inclusive digital environment.",
+          }
+      ] },
+    { id: "web", nameAr: " 🌐تطوير الويب |تطوير وتصميم موقع منتجع Hole in One المتكامل", nameEn: "🌐 Web Development | Development and design of the integrated Hole in One resort site", icon: "fas fa-code",
+      projects: [
+        { img: "w.png", titleAr: "القسم (أ): فهم مبادئ تطوير المواقع الإلكترونية ", titleEn: "Section (A): Understanding the principles of website development",
+          descAr: "يركز هذا القسم على الجانب النظري والتحليلي الذي يسبق عملية البناء البرمجي، حيث يتناول دراسة ومقارنة الهياكل التنظيمية لمواقع قائمة بالفعل مثل (موقع رؤيا وموقع المملكة). تم في هذا الجزء تحليل مبادئ التصميم الأساسية كالتباين، والاتساق البصري، والاعتماد على النسبة الذهبية والمسافات البيضاء لتقديم تجربة مستخدم مبتكرة. كما يغطي القسم العوامل التقنية المؤثرة على أداء الموقع وسرعته، سواء من جانب الخادم (Server-side) كالنطاق الترددي وحجم البيانات، أو من جانب العميل (Client-side) كامتثال المتصفحات وقوة المعالج والتخزين المؤقت، بالإضافة إلى استراتيجيات تحسين محركات البحث (SEO) عبر العلامات الوصفية والكلمات المفتاحية لضمان ظهور الموقع بفعالية في نتائج البحث.",
+          descEn: "This section focuses on the theoretical and analytical aspects that precede the software development process. It examines and compares the organizational structures of existing websites, such as Roya and Al-Mamlaka. This part analyzes fundamental design principles like contrast, visual consistency, the golden ratio, and white space to deliver an innovative user experience. The section also covers the technical factors affecting website performance and speed, both server-side (such as bandwidth and data volume) and client-side (such as browser compliance, processor power, and caching). Finally, it addresses search engine optimization (SEO) strategies using meta tags and keywords to ensure the website appears effectively in search results.",
+           },
+        { img: "ww.png", titleAr: "القسم (ب): تصميم موقع إلكتروني يلبي متطلبات العميل", titleEn: "Section (B): Designing a website that meets the client's requirements",
+          descAr: "يمثل هذا القسم مرحلة التخطيط وهندسة المعلومات وتحويل أفكار العميل إلى نموذج أولي ملموس لموقع منتجع هول إن ون (Hole in One). يبدأ القسم بتحديد دقيق لمتطلبات المستخدم والخدمات المراد عرضها كحجز الحزم والتوافق مع الهواتف الذكية، وتُرجمت هذه المتطلبات إلى خريطة موقع (Sitemap) ومخططات شبكية وانسيابية (Wireframes & Flowcharts) تضمن سلاسة تجربة المستخدم (UX). ولإضفاء طابع تفاعلي، تم بناء كود زائف (Pseudocode) يوضح المنطق البرمجي، ثم طُرح التصميم في استبيان عام (Google Forms) لجمع التغذية الراجعة من الفئة المستهدفة وتحليل آرائهم لتحديد مجالات التحسين، مع دراسة خيارات التصميم البديلة كنمط الصفحة الواحدة ومناقشة عيوبها وميزاتها.",
+          descEn: "This section represents the planning and information engineering phase, transforming the client's ideas into a tangible prototype of the Hole in One resort website. It begins by precisely defining user requirements and the services to be offered, such as package booking and smartphone compatibility. These requirements are translated into a sitemap and wireframes and flowcharts to ensure a seamless user experience (UX). To enhance interactivity, pseudocode was created to illustrate the programming logic. The design was then presented in a public survey (Google Forms) to gather feedback from the target audience and analyze their opinions to identify areas for improvement. Alternative design options, such as a single-page layout, were also explored, and their advantages and disadvantages were discussed. ",
+          },
+        { img: "www.png", titleAr: "القسم (ج): تطوير موقع إلكتروني يلبي متطلبات العميل", titleEn: "Section (C): Developing a website that meets the client's requirements",
+          descAr: "يعد هذا القسم المرحلة التطبيقية والتنفيذية التي تُعنى ببناء الموقع، وفحصه، وتطويره المستمر لضمان أعلى مستويات الكفاءة. يتضمن القسم توثيقاً شاملاً لعمليات الاختبار الوظيفي عبر جداول فحص دقيقة للروابط، والأزرار، ونماذج الاتصال، مع رصد الأخطاء البرمجية وإصلاحها (مثل تعديل امتداد الشعار من Jpeg إلى Png لحل مشكلة العرض). كما يشهد هذا القسم إضافة عناصر تطويرية مبتكرة لتعزيز التفاعل مثل الفيديو التعريفي وروابط منصات التواصل الاجتماعي (إنستغرام). وينتهي القسم بتقييم مفصل لمدى ملاءمة الموقع النهائي لاحتياجات العميل والفئة المستهدفة، بجانب مراجعة تقييمية ذاتية لمهاراتكِ الشخصية في لغات (HTML, CSS, JS) وأثرها في التطوير.",
+          descEn: "This section represents the practical and implementation phase, focusing on building, testing, and continuously developing the website to ensure the highest levels of efficiency. It includes comprehensive documentation of functional testing processes through detailed checklists of links, buttons, and contact forms, along with identifying and fixing bugs (such as changing the logo extension from JPEG to PNG to resolve a display issue). This section also incorporates innovative development elements to enhance engagement, such as an introductory video and links to social media platforms (Instagram). The section concludes with a detailed evaluation of the final website's suitability for the client's and target audience's needs, as well as a self-assessment of your skills in HTML, CSS, and JavaScript and their impact on the development process.",
+           }
+      ] },
+    { id: "cyber", nameAr: "🔒 الأمن السيبراني", nameEn: "🔒 Cybersecurity", icon: "fas fa-shield-alt",
+      projects: [
+        { img: "a.webp", titleAr: "نتاج التعلم (أ) – تقييم التهديدات ونقاط الضعف والأثر القانوني والتنظيمي", titleEn: "Learning Outcome (A) – Assessing threats, vulnerabilities, and legal and regulatory impact",
+          descAr: "يتمحور هذا الهدف حول التحليل الشامل للمخاطر السيبرانية التي تهدد بيئة الأعمال في المؤسسات المالية، وتحديداً مؤسسة Index Financial Solutions. يركز العمل هنا على رصد وتصنيف التهديدات الخارجية مثل هجمات التصيد الاحتيالي، البرمجيات الخبيثة، وهجمات حجب الخدمة (DDoS)، إلى جانب التهديدات الداخلية الناتجة عن أخطاء الموظفين أو إساءة استخدام الصلاحيات. كما يتناول هذا القسم استكشاف نقاط الضعف الهيكلية في أنظمة تكنولوجيا المعلومات، وتقييم الأثر الكلي لهذه التهديدات على البنية التحتية والموارد. وينتهي التحليل ببيان التبعات القانونية والتنظيمية الصارمة الناتجة عن حوادث اختراق البيانات، مع التركيز على أهمية الامتثال للتشريعات العالمية والمحلية مثل اللائحة العامة لحماية البيانات (GDPR).",
+          descEn: "This objective focuses on a comprehensive analysis of the cyber risks threatening the business environment of financial institutions, specifically Index Financial Solutions. The work here concentrates on identifying and classifying external threats such as phishing attacks, malware, and distributed denial-of-service (DDoS) attacks, alongside internal threats stemming from employee errors or abuse of privileges. This section also explores structural vulnerabilities in IT systems and assesses the overall impact of these threats on infrastructure and resources. The analysis concludes by outlining the stringent legal and regulatory consequences of data breaches, emphasizing the importance of compliance with international and local legislation such as the General Data Protection Regulation (GDPR).",
+           },
+        { img: "aa.png", titleAr: "نتاج التعلم (ب) – تقييم وتصميم البنية التحتية الآمنة للشبكات وأنظمة التشغيل", titleEn: "Learning Outcome (B) – Evaluating and Designing Secure Network Infrastructure and Operating Systems",
+          descAr: "يهدف هذا القسم إلى مراجعة وتصميم التدابير الدفاعية لضمان بناء بيئة رقمية محصنة وقادرة على الصمود. يتضمن العمل تقييماً نقدياً لفعالية الأدوات الأمنية التقليدية الحالية—مثل الجدران النارية وأنظمة كشف التطفل (IDS)—والمقارنة بينها لتحديد ثغراتها. كما يشمل تصنيفاً دقيقاً للشبكات بمختلف أنواعها (المحلية LAN، الواسعة WAN، السلكية، واللاسلكية) وبيان الأثر الأمني لكل نوع. علاوة على ذلك، يغطي هذا الهدف تحليل الثغرات الأمنية المرتبطة بأنظمة التشغيل المتنوعة وخدمات البنية التحتية للشبكة، مع تحديد آليات جمع الأدلة الجنائية الرقمية المناسبة لكل بيئة شبكية لضمان الاستجابة السريعة وحماية أصول الشركة.",
+          descEn: "This section aims to review and design defensive measures to ensure the construction of a robust and resilient digital environment. The work includes a critical evaluation of the effectiveness of current traditional security tools—such as firewalls and intrusion detection systems (IDS)—and a comparison to identify their vulnerabilities. It also includes a detailed classification of different network types (local LAN, wide area network (WAN), wired, and wireless) and a statement of the security implications of each type. Furthermore, this objective covers the analysis of security vulnerabilities associated with various operating systems and network infrastructure services, while identifying appropriate digital forensics mechanisms for each network environment to ensure rapid response and the protection of company assets.",
+          },
+        { img: "aaa.png", titleAr: "نتاج التعلم (ج) – تقييم المخاطر، أدوات فحص الثغرات، وصياغة خطط الأمن السيبراني", titleEn: "Learning Outcome (C) – Risk Assessment, Vulnerability Scanning Tools, and Cybersecurity Plan Development",
+          descAr: "ينتقل هذا الهدف إلى الجانب التطبيقي لإدارة المخاطر والتخطيط الاستراتيجي لحماية المنشآت الحيوية، وتحديداً شركة Porters Biotech التي تمتلك بيانات بحثية حساسة. يركز العمل على استخدام أدوات وأساليب تقييم الثغرات العملي مثل فاحص المنافذ (Port Scanner) ومدقق السجلات (Log Auditor) لكشف نقاط الضعف. وبناءً على النتائج، تم إعداد جدول تفصيلي لتقييم المخاطر وتحديد أولوياتها، صِيغت على إثره خطة أمن سيبراني مقترحة تتضمن حلولاً تقنية وفزيائية كالتشفير، وفصل الشبكات، وتأمين غرفة الخادم. ويشتمل هذا القسم أيضاً على تحليل متكامل للتكلفة والمنفعة (CBA) لضمان جدوى الحلول، وتقييم أثر هذه الخطة على السياسات الداخلية للمؤسسة ومزودي الخدمات الخارجيين.",
+          descEn: "This objective then shifts to the practical side of risk management and strategic planning to protect critical infrastructure, specifically Porters Biotech, which possesses sensitive research data. The work focuses on using practical vulnerability assessment tools and techniques, such as Port Scanner and Log Auditor, to identify weaknesses. Based on the findings, a detailed risk assessment and prioritization schedule was developed, leading to the formulation of a proposed cybersecurity plan. This plan includes technical and physical solutions such as encryption, network isolation, and server room security. This section also includes a comprehensive cost-benefit analysis (CBA) to ensure the viability of the solutions and to assess the plan's impact on the organization's internal policies and external service providers.",
+           },
+        { img: "aaaa.png", titleAr: "نتاج التعلم (د) – الاستجابة للحوادث، الأدلة الجنائية الرقمية، وخطط الاختبار والتحقق", titleEn: "Learning Outcome (D) – Incident Response, Digital Forensics, and Test and Verification Plans",
+          descAr: "يختص هذا الهدف بآليات التعامل المباشر مع الحوادث الأمنية بعد وقوعها والتحقق المستمر من كفاءة الأنظمة. يغطي القسم الإجراءات المنهجية لجمع الأدلة الجنائية الرقمية من مصادر متعددة كالأقراص الصلبة، والذاكرة العشوائية (RAM)، وسجلات الشبكة عند اشتباه اختراق نظام ما، مع تحليل تأثير هذه الإجراءات على سير التحقيق والمؤسسة ككل. كما يتضمن وضع خطة اختبار دورية وشاملة لتنفيذ وتقييم التدابير الوقائية. ويختتم الهدف بتطبيق عملي لإجراءات أمنية مبسطة ولكنها أساسية لحماية الحسابات والتحقق من الصلاحيات، مثل فرض سياسات صارمة لكلمات المرور وتفعيل المصادقة الثنائية (MFA) للحد من مخاطر الوصول غير المصرح به.",
+          descEn: "This objective focuses on mechanisms for directly addressing security incidents after they occur and continuously verifying system effectiveness. The section covers systematic procedures for collecting digital forensics evidence from multiple sources, such as hard drives, RAM, and network logs, when a system breach is suspected. It also includes an analysis of the impact of these procedures on the investigation and the organization as a whole. Furthermore, it involves developing a comprehensive and periodic testing plan for implementing and evaluating preventative measures. The objective concludes with the practical application of simplified but essential security procedures for protecting accounts and verifying authorizations, such as enforcing strict password policies and enabling two-factor authentication (MFA) to mitigate the risk of unauthorized access.",
+           }
+      ] },
+    { id: "prog", nameAr: "💻البرمجة | نظام أتمتة إدارة البطولات الرياضية برمجياً باستخدام لغة C#", nameEn: "💻 Programming | A software-based system for automating sports tournament management using C#", icon: "fas fa-laptop-code",
+      projects: [
+        { img: "b.png", titleAr: "نتاج التعلم (أ) – مهارات التفكير الحاسوبي، نماذج اللغات، ومبادئ التصميم البرمجي", titleEn: "Learning Outcome (A) – Computational Thinking Skills, Language Models, and Software Design Principles",
+          descAr: "يتمحور هذا الهدف حول التطبيق العلمي لمهارات التفكير الحاسوبي الأربعة (التفكيك، التعرف على الأنماط، التجريد، وبناء الخوارزميات) لتفكيك مشكلات الأنظمة المعقدة ومنع تضارب البيانات؛ حيث تم تطبيقها عملياً داخل التقرير لتنظيم منطق 'نظام إدارة المبيعات والمخزون في متجر التجزئة و'نظام إدارة المكتبة بأقسامه كالإعارة والإرجاع. كما يتناول هذا القسم تصنيف التطبيقات الحاسوبية وتحديد بيئة التشغيل الأنسب عبر اختيار التطبيقات المكتبية (Desktop Applications) لسرعتها وعدم حاجتها للإنترنت، وإجراء مقارنة تقنية منظمة بين لغات البرمجة (C# و Java و VB.NET) من حيث طريقة صياغة المتغيرات، وأساليب الإدخال والإخراج، وبيان كيفية معالجة نفس المشكلة البرمجية باختلاف صيغة الكود (Syntax). وينتهي التحليل بشرح مبادئ التصميم البرمجي الأساسية مثل كفاءة الأداء والموثوقية وقابلية النقل وسهولة الاستخدام عبر توظيف هياكل البيانات، مع تقييم الأثر المباشر للتفكير الحاسوبي في رفع جودة التطبيقات ومنع أخطاء المستخدمين.",
+          descEn: "This objective focuses on the practical application of the four computational thinking skills (deconstruction, pattern recognition, abstraction, and algorithm building) to resolve complex system problems and prevent data conflicts. These skills were practically applied within the report to organize the logic of a retail store's sales and inventory management system and a library management system with its lending and return sections. This section also addresses the classification of computer applications and the selection of the most suitable operating environment by choosing desktop applications due to their speed and lack of internet dependency. A structured technical comparison is conducted between programming languages ​​(C#, Java, and VB.NET) in terms of variable design, input/output methods, and how the same programming problem is addressed with different syntaxes. The analysis concludes by explaining fundamental software design principles such as performance efficiency, reliability, portability, and ease of use through the application of data structures, while evaluating the direct impact of computational thinking on improving application quality and preventing user errors.",
+           },
+        { img: "bb.png", titleAr: "نتاج التعلم (ب) – إنتاج وتصميم البرنامج الحاسوبي ومراجعته وتبرير قراراته لمتطلبات العميل", titleEn: "Learning Outcome (B) – Producing, designing, reviewing, and justifying the decisions of a computer program to meet client requirements",
+          descAr: "يهدف هذا القسم إلى التطبيق العملي لمرحلتي التحليل والتصميم ضمن دورة حياة تطوير البرمجيات (SDLC) لإنتاج تصميم نظام حاسوبي يلبي احتياجات عميل محدد وهي كلية طلابية تواجه صعوبة في إدارة نتائج البطولات يدويًا. يتضمن العمل حصر المتطلبات الوظيفية للنظام مثل (إضافة المشاركين، تسجيل الفعاليات، وحساب النقاط تلقائياً)، ورسم مخططات سير البيانات (Flowcharts) والمخططات السلكية (Wireframes) لواجهات البرنامج. علاوة على ذلك، يغطي هذا الهدف الجانب التشاركي من خلال توثيق عملية مراجعة التصميم الأولي مع الأقران والمستخدمين لتوجيه التحسينات المقترحة لتبدو الواجهات مدمجة وأكثر وضوحاً باللغة العربية، مع تقديم مبررات علمية لقرارات التصميم المتخذة؛ كاختيار ملفات ومستندات نصية (TXT) لحفظ البيانات لتناسب حجم البرنامج، وتوضيح كيف تقود هذه القرارات إلى بناء حل برمي فعال، مستقر، ومطابق تماماً لمتطلبات العميل.",
+          descEn: "This section aims to practically apply the analysis and design phases of the Software Development Lifecycle (SDLC) to produce a computer system design that meets the needs of a specific client: a student college that is struggling to manually manage tournament results. The work includes defining the system's functional requirements (such as adding participants, recording events, and automatically calculating points), and creating flowcharts and wireframes for the program's interfaces. Furthermore, this objective covers the collaborative aspect by documenting the initial design review process with peers and users to guide proposed improvements for a more integrated and user-friendly interface in Arabic. It also provides scientific justifications for design decisions, such as choosing text files (TXT) for data storage to suit the program's size, and demonstrates how these decisions lead to a robust, stable, and fully compliant solution that meets the client's requirements.",
+           },
+        { img: "bbb.png", titleAr: "نتاج التعلم (ج) – إنتاج وتطوير البرنامج الحاسوبي، تحسينه، وتقييمه وإظهار الإدارة الذاتية", titleEn: "Learning Outcome (C) – Producing, developing, improving, evaluating, and demonstrating self-management of the computer program",
+          descAr: "ينتقل هذا الهدف إلى الجانب التنفيذي والتطبيقي عبر إنتاج وتطوير برنامج إدارة البطولات فعلياً بلغة C# في بيئة Visual Studio بالاعتماد على واجهات Windows Forms، وتوظيف المكتبات البرمجية الأساسية مثل (System.IO لحفظ واسترجاع البيانات و System.Linq لتسريع معالجة البيانات وترتيب المتصدرين). يركز العمل هنا على مراجعة وتصحيح الكود وإعداد حالات اختبار (Testing) دقيقة للتحقق من القيود (مثل منع تكرار الأسماء)، ومن ثم الانتقال بالنظام إلى نسخة ثانية مطورة ومحسنة تحتوي على ميزات برمجية ذكية كالبحث الفوري وتصدير التقارير. ويشتمل هذا القسم أيضاً على تقييم نقدي شامل للتصميم والبرنامج المحسن يوضح نقاط القوة والضعف للأدوات والحلول المستخدمة، وينتهي بإبراز المسؤولية الفردية والإبداع والإدارة الذاتية الفعالة للطالبة عبر استخدام جداول تنظيم الوقت، والتعلم الذاتي، وابتكار حلول مرنة كاستخدام أداة DataGridView لعرض النتائج بشكل جدولي منظم وجذاب.",
+          descEn: "This objective then moves to the implementation and application phase, involving the actual production and development of a tournament management program in C# within the Visual Studio environment, utilizing Windows Forms interfaces and employing essential software libraries such as System.IO for data storage and retrieval and System.Linq for accelerating data processing and leaderboard ranking. The work here focuses on reviewing and debugging the code and preparing rigorous testing cases to verify constraints (such as preventing duplicate names). The system is then migrated to a second, improved version incorporating smart software features like instant search and report export. This section also includes a comprehensive critical evaluation of the design and the improved program, highlighting the strengths and weaknesses of the tools and solutions used. Finally, it emphasizes the student's individual responsibility, creativity, and effective self-management through the use of time management schedules, self-learning, and the development of flexible solutions such as using DataGridView to present results in a structured and engaging tabular format.",
+          }
+      ] },
+    { id: "mobile", nameAr: "📱 تطبيقات الموبايل | تطوير تطبيق تفاعلي للأجهزة المحمولة لتعزيز الوعي بالاستدامة البيئية", nameEn: "📱 Mobile Applications | Developing an interactive mobile application to promote environmental sustainability awareness", icon: "fas fa-mobile-alt",
+      projects: [
+        { img: "t.png", titleAr: "هدف التعلم (أ) : دراسة تطبيقات الأجهزة المحمولة والأجهزة المحمولة ", titleEn: "Learning objective (a): To study mobile applications and mobile devices",
+          descAr: "يستهدف هذا الجزء من المشروع إجراء دراسة تحليلية وتقييمية شاملة لكيفية بناء وتصميم تطبيقات الأجهزة المحمولة عبر منصات التشغيل المختلفة مثل (Android و iOS). ويرتكز الهدف (أ) على تفكيك العلاقة المتبادلة بين ثلاثة عناصر رئيسية: الغرض الأساسي للتطبيق (كبيئات التطوير السحابية أو إدارة البريد الإلكتروني) ، واحتياجات وتفضيلات المستخدم المستهدف بمختلف خصائصه الفنية والعمرية ، والتقنيات الحالية المتاحة في أنظمة التشغيل (مثل شاشات اللمس والمزامنة السحابية). ومن خلال دراسة حالتي تطبيق (Replit) وتطبيق (Gmail) ، يسعى هذا الهدف إلى قياس مدى نجاح مبادئ التصميم المتجاوب والبسيط في تلبية المتطلبات التقنية ، مع الموازنة بين قدرات الأجهزة الحديثة وقيود المنصات المختلفة ، وصولاً إلى تقديم توصيات ومقارنات برمجية مبررة تضمن كفاءة واجهة المستخدم واستقرار الأداء البرمجي.",
+          descEn: "This part of the project aims to conduct a comprehensive analytical and evaluative study of how to build and design mobile applications across different operating platforms such as Android and iOS. Objective (a) focuses on deconstructing the interrelationship between three key elements: the primary purpose of the application (e.g., cloud development environments or email management), the needs and preferences of the target user with their varying technical and age characteristics, and the current technologies available in operating systems (e.g., touchscreens and cloud synchronization). Through case studies of the Replit and Gmail applications, this objective seeks to measure the success of responsive and minimalist design principles in meeting technical requirements, while balancing the capabilities of modern devices with the limitations of different platforms. Ultimately, it aims to provide justified software recommendations and comparisons that ensure user interface efficiency and stable software performance.",
+           },
+        { img: "tt.png", titleAr: "هدف التعلم (ب) : تصميم تطبيق جهاز محمول يستخدم وظائف الجهاز ", titleEn: "Learning objective (b): To design a mobile application that utilizes the device's functions.",
+          descAr: "يتمحور الهدف (ب) في هذا التقرير حول صياغة المنهجية التقنية والخطوات الهندسة المتبعة لتحويل فكرة تطبيق 'التوعية بالاستدامة البيئية' من إطارها النظري إلى نموذج تصميمي وبنيوي متكامل. ينطلق هذا القسم من تحليل دقيق وشامل لمتطلبات المستخدم المستهدف وميزاته الرئيسية، مع اختيار نظام التشغيل الأمثل لبناء الواجهات، وصياغة الخوارزميات البرمجية المرافقة وآليات التحقق من صحة البيانات لضمان استقرار التطبيق وتدفقه المنطقي. كما يُعنى هذا الهدف بدراسة الموارد والأصول الرقمية المستخدمة، وتحديد القيود الفنية والالتزام بالاعتبارات القانونية والأخلاقية وحقوق الملكية الفكرية. ويمتد التحليل بشكل مفصل ليوثق الجانب التطويري القائم على إجراء استبيان لآراء المستخدمين وتحليل تعليقاتهم؛ حيث تم بناءً على هذه النتائج تقديم مبررات هندسية قوية لقرارات التصميم وتفنيد الحلول البديلة، مثل اعتماد الأزرار المباشرة للتنقل كخيار مثالي يضمن تجربة مستخدم واضحة وسلسة ويقلل من ازدحام الشاشة مقارنة بشريط التنقل السفلي أو العلوي البديل. بالإضافة إلى ذلك، يشرح هذا القسم مبررات التحسينات البصرية المعتمدة في النسخة المعدلة، كإضافة ترقيم للأسئلة لتسهيل التوجيه والمراجعة، وتغيير ألوان الأزرار إلى الدرجات الباردة كالمنعشة والمريحة (الأزرق والأخضر) لتحقيق التناسق البصري المرتبط بالبيئة، مما يضمن استجابة التطبيق العالية لمتطلباته التعليمية والتفاعلية.",
+          descEn: "Objective (b) of this report focuses on formulating the technical methodology and engineering steps for transforming the concept of an 'Environmental Sustainability Awareness' application from its theoretical framework into a fully integrated design and structural model. This section begins with a thorough and comprehensive analysis of the target user's requirements and key features, selecting the optimal operating system for building the interfaces, and formulating the accompanying software algorithms and data validation mechanisms to ensure the application's stability and logical flow. This objective also addresses the study of the digital resources and assets used, identifying technical constraints, and adhering to legal, ethical, and intellectual property rights considerations. The analysis extends in detail to document the developmental aspect, which involved conducting a user survey and analyzing their feedback. Based on these results, strong engineering justifications were provided for the design decisions, and alternative solutions were refuted. For example, the adoption of direct navigation buttons was deemed the ideal option, ensuring a clear and seamless user experience and reducing screen clutter compared to alternative top or bottom navigation bars. In addition, this section explains the rationale for the visual improvements adopted in the revised version, such as adding numbering to the questions to facilitate guidance and review, and changing the button colors to cool shades such as refreshing and comfortable (blue and green) to achieve visual consistency related to the environment, which ensures the application's high responsiveness to its educational and interactive requirements.",
+           },
+        { img: "ttt1.png", titleAr: "هدف التعلم (ج) : تطوير تطبيق جهاز محمول يستخدم وظائف الجهاز ", titleEn: "Learning objective (c): To develop a mobile application that utilizes the device's functions.",
+          descAr: "يرتكز الهدف (ج) في هذا التقرير على الجانب التطبيقي، والرقابي، وتقييم الجودة البرمجية لضمان كفاءة تطبيق التوعية بالاستدامة والارتقاء بأدائه التقني. يستهل هذا القسم محاوره بتقديم توثيق شامل ودقيق لجميع عمليات اختبار التطبيق (Test Plan) عبر جداول علمية تتبع المدخلات، السلوك المتوقع، والنتائج الفعلية. ومن خلال هذه العملية، تم رصد وتشخيص الأخطاء الفنية في الإصدار الأول (V1.1) وتحليلها بدقة؛ وعلى رأسها مشكلة فشل تشغيل التطبيق وتعطل الشاشة الرئيسية نتيجة لعدم كتابة امتداد أو اسم ملف الفيديو بالشكل البرمجي الصحيح، وتوثيق كيفية معالجة هذا الخطأ بنجاح واستدعاء الملف بشكل سليم. ويمتد هذا الهدف ليقيس مدى استيفاء التطبيق لموجز المشروع الأولي، يليه هندسة وتنفيذ حزمة من التحسينات والتطويرات الجذرية لإنتاج النسخة المطورة والمحسنة (V2.0). ويتعمق هذا الجزء في تقديم تبريرات هندسية مدعمة بالأدلة لقرارات التصميم ورفض البدائل، مع إجراء تقييم تفصيلي لفعالية الإصدار الجديد ومقارنته بالحلول الأخرى لتوضيح مدى توافقه مع متطلبات الواجب الفنية. ويختتم الهدف (ج) بوضع رؤية استشرافية لـ التطورات المستقبلية المقترحة لتحسين تجربة المستخدم، ومراجعة ذاتية شاملة لإدارة الوقت (عبر جدول التخطيط)، وتحليل أثر المهارات الفردية، والسلوكيات، وطرق التحفيز الفوري (مثل تقديم النتائج الفورية للمستخدم) في تعزيز التفاعل وتحقيق الأهداف التعليمية والتقنية للمشروع.",
+          descEn: "Objective (c) of this report focuses on the practical, supervisory, and software quality assessment aspects to ensure the efficiency of the sustainability awareness application and enhance its technical performance. This section begins by providing comprehensive and detailed documentation of all application testing processes (Test Plan) through scientific tables that track inputs, expected behavior, and actual results. Through this process, technical errors in the first version (V1.1) were identified, diagnosed, and thoroughly analyzed. A key issue was the application's failure to launch and the home screen crashing due to the incorrect formatting of the video file extension or name. The successful resolution of this error and the proper retrieval of the file were also documented. This objective extends to assessing the application's compliance with the initial project brief, followed by the engineering and implementation of a package of fundamental improvements and enhancements to produce the improved version (V2.0). This section delves into providing evidence-based engineering justifications for design decisions and the rejection of alternatives, along with a detailed evaluation of the new version's effectiveness and comparison with other solutions to demonstrate its alignment with the technical requirements of the assignment. Objective (C) concludes by developing a forward-looking vision for proposed future developments to improve the user experience, a comprehensive self-assessment of time management (via a planning schedule), and an analysis of the impact of individual skills, behaviors, and methods of immediate motivation (such as providing immediate results to the user) in enhancing interaction and achieving the educational and technical objectives of the project.",
+          }
+      ] },
+    { id: "games", nameAr: "  🎮 برمجة الألعاب  |   مغامرات الأرنب لولو ", nameEn: "🎮 Game Development |  Lulu the Rabbit's Adventures", icon: "fas fa-gamepad",
+      projects: [
+        { img: "g.png", titleAr: "الهدف (أ) : التحقق من التقنيات المستخدمة في ألعاب الكمبيوتر ", titleEn: "Objective (a): To verify the technologies used in computer games",
+          descAr: "يرتبط هذا الهدف بالمشروع من خلال توظيف الفهم النظري للاتجاهات التكنولوجية والاجتماعية المعاصرة في تحسين تجربة المستخدم النهائي؛ فعلى الرغم من أن اللعبة ثنائية الأبعاد (2D Platformer)، إلا أن تصميمها راعى تطلعات الجيل الجديد من اللاعبين الذين يبحثون عن استجابة سريعة وتفاعل ذكي. تم دراسة الأثر النفسي والسلوكي للألوان والتقنيات الحالية على الأطفال (الفئة المستهدفة)، مما ساعد في اتخاذ قرارات تصميمية تضمن دمج عناصر بصرية وصوتية تفاعلية حديثة تلبي متطلبات الجودة والأمان الرقمي لهذه الفئة العمرية وتواكب معايير سوق الألعاب الحالي.",
+          descEn: "This objective is linked to the project by employing a theoretical understanding of contemporary technological and social trends to enhance the end-user experience. Although the game is a 2D platformer, its design takes into account the aspirations of the new generation of players who seek rapid response and intelligent interaction. The psychological and behavioral impact of colors and current technologies on children (the target audience) was studied, which helped inform design decisions that ensure the integration of modern, interactive visual and audio elements that meet the quality and digital security requirements of this age group and keep pace with current gaming market standards.",
+          },
+        { img: "gg.png", titleAr: "الهدف (ب) : تصميم لعبة كمبيوتر لتلبية متطلبات العميل ", titleEn: "Objective (b): To design a computer game to meet client requirements",
+          descAr: "يمثل هذا الهدف العمود الفقري الهندسي للمشروع؛ حيث تم تحويل فكرة اللعبة إلى مواصفات تقنية دقيقة تناسب الأطفال (8-12 سنة). تجسد الربط الفعلي في بناء جدول تصميم المستويات التدرجي  الذي نقل الأرنب لولو عبر ثلاث بيئات مرئية متباينة (الغابة $\leftarrow$ الصحراء $\leftarrow$ الثلج)، مع هندسة ميكانيكية التحدي عن طريق تقليص الوقت وزيادة عدد الجزر المطلوب جمعها برمجياً. تم صياغة هذا المنطق رياضياً وبرمجياً من خلال إعداد خوارزميات واضحة، وتحديد المتغيرات (مثل الأرواح والوقت والنتيجة) في قاموس البيانات، وتجسيد سير اللعبة بالكامل في مخطط النشاط (Activity Diagram)، علاوة على تعديل الأنماط المرئية من بكسل بسيط إلى رسوم كرتونية غنية بناءً على مراجعة التصاميم.",
+          descEn: "This objective represents the engineering backbone of the project; the game concept was translated into precise technical specifications suitable for children (8-12 years old). The practical application was embodied in the construction of a progressive level design table that transported Lulu the rabbit through three contrasting visual environments (Forest, Desert, and Snow), with the challenge mechanics engineered by reducing the time and increasing the number of carrots to be collected programmatically. This logic was formulated mathematically and programmatically by developing clear algorithms, defining variables (such as lives, time, and score) in a data dictionary, visualizing the entire game flow in an Activity Diagram, and modifying the visual styles from simple pixels to rich cartoons based on design revisions.",
+         },
+        { img: "ggg2.png", titleAr: "هدف التعلم (ج) : تطوير لعبة كمبيوتر لتلبية متطلبات العميل ", titleEn: "Learning objective (c): Developing a computer game to meet client requirements",
+          descAr: "هذا الهدف هو التجسيد العملي والتنفيذي الكامل للمشروع؛ حيث تمت ترجمة الخطط الهندسية إلى منتج رقمي حقيقي يعمل بصيغة (EXE) باستخدام محرك GameMaker Studio. تم الربط هنا بكتابة الأكواد البرمجية بلغة (GML) للتحكم بكائنات اللعبة (كالأرنب obj_rabbit والثعالب والجزر)، وبرمجة الأحداث (Create, Step, Collision) لتنفيذ حركة اللاعب واحتساب النقاط وتناقص القلوب في واجهة الـ HUD. كما شمل الهدف إعداد غرف اللعبة (Rooms) وشاشات الفوز والخسارة، واخضاع اللعبة لاختبارات الوظيفة والاستقرار والأداء لضمان خلوها من الأخطاء، مع إظهار المسؤولية الفردية والإبداع في إجراء التحسينات النهائية—مثل إضافة المؤثرات الصوتية والخلفيات الحيوية—لتقديم تجربة مستخدم متكاملة وجاذبة تفي بمتطلبات العميل.",
+          descEn: "This objective represents the complete practical and operational realization of the project. The engineering plans were translated into a fully functional digital product in EXE format using the GameMaker Studio engine. This involved writing GML code to control game objects (such as the rabbit, foxes, and carrots), and programming events (Create, Step, Collision) to execute player movement, score calculations, and heart countdowns in the HUD. The objective also included setting up game rooms and win/loss screens, and subjecting the game to functionality, stability, and performance tests to ensure it was bug-free. Furthermore, it required individual responsibility and creativity in implementing final enhancements—such as adding sound effects and dynamic backgrounds—to deliver a seamless and engaging user experience that meets the client's requirements.",
+           }
+      ] },
+    { id: "support", nameAr: "🛠️ الدعم الفني", nameEn: "🛠️ IT Support", icon: "fas fa-headset",
+      projects: [
+        { img: "ddd.png", titleAr: "الهدف (أ): الدعم الفني لتكنولوجيا المعلومات والإدارة - تقييم الاحتياجات والمقارنة ", titleEn: "Objective (A): Technical support for information technology and management - needs and comparison",
+          descAr: "يركز هذا التقرير على تقييم واكتشاف احتياجات دعم وإدارة تكنولوجيا المعلومات عبر إجراء مقارنة تحليلية دقيقة بين بيئتي عمل متباينتين: شركة كارفور كنموذج عالمي ضخم يعتمد على بنية تحتية معقدة وأنظمة متطورة تخدم مئات آلاف الموظفين، وأسواق الفريد كنموذج محلي يضم حوالي 300 موظف. يتناول التقرير آليات إدارة الأنظمة لضمان استمرارية الأعمال من خلال الخوادم المركزية، وتقنيات الحوسبة الافتراضية، والتخزين السحابي، مع مراعاة مهارات المستخدمين المتفاوتة وتوفير دعم فني متعدد المستويات (1 و2 و3)، بالإضافة إلى تطبيق سياسات الحماية السيبرانية مثل جدران الحماية والمصادقة متعددة العوامل (MFA)؛ وينتهي التقرير بتقديم توصيات فنية لأسواق الفريد للتحول نحو الدعم الفني الخارجي(Outsourcing) لخفض التكاليف، والاستفادة من خبرات متخصصة، ومرونة التوسع مستقبلاً.",
+          descEn: "This report focuses on assessing and identifying IT support and management needs through a detailed analytical comparison between two contrasting work environments: Carrefour, a massive global enterprise with a complex infrastructure and sophisticated systems serving hundreds of thousands of employees, and Al-Fareed Markets, a local model with approximately 300 employees. The report examines systems management mechanisms to ensure business continuity through centralized servers, virtualization technologies, and cloud storage, taking into account varying user skills and providing multi-tiered technical support (1, 2, and 3), as well as implementing cybersecurity policies such as firewalls and multi-factor authentication (MFA). The report concludes with technical recommendations for Al-Fareed Markets to transition to outsourcing technical support to reduce costs, benefit from specialized expertise, and achieve future scalability.",
+           },
+        { img: "d2.png", titleAr: "الهدف (ب): الدعم الفني لتكنولوجيا المعلومات والإدارة - الأنشطة العملية والتوثيق", titleEn: "Objective (b): Technical support for information technology and management - practical activities and documentation",
+          descAr: "يستعرض هذا التقرير الجانب التطبيقي والعملي من خلال توثيق سبع أنشطة تقنية نُفذت لدعم وإدارة الأنظمة بأمان وفعالية وفقاً لمتطلبات العملاء وبسلوك مهني لائق. شملت الأنشطة إنشاء سجل منظم باستخدام Excel لتوثيق مشكلات المستخدمين والأعطال لتقليل وقت المراجعة المستقبلية، والتواصل الاحترافي المبسط مع العملاء لحل مشكلاتهم مع استخدام الرسائل النصية (SMS) للفحص والمتابعة، بالإضافة إلى إدارة الحسابات، وتثبيت وتحديث البرمجيات ونظم التشغيل مع الحفاظ على سرية البيانات. كما تضمن العمل مهاماً فنية يدوية مثل تركيب وتكوين طابعة Brother المشتركة، وترقية الأجهزة الفردية باستبدال المعالج (CPU)، والذاكرة (RAM)، والأقراص الصلبة (SSD) لتسريع الأداء، مع الالتزام الصارم بمعايير السلامة المهنية كفصل التيار وارتداء سوار المعصم المضاد للكهرباء الساكنة.",
+          descEn: "This report details the practical aspects of the work, documenting seven technical activities performed to securely and effectively support and manage systems in accordance with customer requirements and professional standards. These activities included creating a structured log using Excel to document user issues and malfunctions, minimizing future review time; streamlined professional communication with customers to resolve their problems using SMS for monitoring and follow-up; account management; and the installation and updating of software and operating systems while maintaining data confidentiality. The work also encompassed manual technical tasks such as installing and configuring a Brother printer and upgrading individual hardware by replacing the CPU, RAM, and SSD to improve performance, all while strictly adhering to occupational safety standards, including disconnecting the power supply and wearing an anti-static wristband.",
+         },
+        { img: "d3.png", titleAr: "الهدف (ج): الدعم الفني لتكنولوجيا المعلومات والإدارة - بناء وتطوير الخطط التقنية", titleEn: "Objective (C): Technical support for information technology and management - building and developing technical plans",
+          descAr: " يتمحور هذا التقرير حول إعداد وتطوير خطة دعم وإدارة متكاملة لتكنولوجيا المعلومات تلبي متطلبات شركة ناشئة للتجارة الإلكترونية تعتمد كلياً على الأنظمة الرقمية وتضم ما بين 25 إلى 30 موظفاً. تغطي الخطة تجهيز البنية التحتية من أجهزة مكتبية ولوحية متصلة بشبكة محلية (LAN) سلكية ولاسلكية، وتوزيع طابعات مشتركة بمراقبة ذكية، إلى جانب إرساء نظام تذاكر وبريد إلكتروني لإدارة الأعطال والاستجابة للحوادث وحلها خلال 30 دقيقة للأولويات الحرجة، مع تفعيل سياسة نسخ احتياطي آلي يضمن استعادة البيانات خلال 4 ساعات. وتبرز الخطة ملاءمتها للغرض المهني من خلال مراجعتها مع المعلمين والزملاء وتعديلها بناءً على تعقيباتهم، حيث تم تبرير إضافة تدابير أمنية متقدمة كجدران الحماية والمصادقة (MFA)، وتحسين مخطط الطابق بتوفير نظام تبريد وإنذار حراري مخصص لغرفة السيرفرات لضمان كفاءة واستقرار الأجهزة.",
+          descEn: "This report focuses on the development of a comprehensive IT support and management plan for a fully digital e-commerce startup with 25 to 30 employees. The plan covers the infrastructure, including desktop and tablet computers connected to a wired and wireless local area network (LAN), the distribution of shared printers with intelligent monitoring, and the implementation of a ticketing and email system for managing and resolving critical issues within 30 minutes. It also includes an automated backup policy ensuring data recovery within four hours. The plan's suitability for professional purposes is demonstrated through its review and revision based on feedback from mentors and colleagues. The addition of advanced security measures, such as firewalls and Multi-Auth Assurance (MFA), and the optimization of the floor plan with a dedicated cooling and thermal alarm system for the server room were justified to ensure the efficiency and stability of the equipment.",
+          
+         }
+      ] },
+    { id: "pm", nameAr: "📋 إدارة مشاريع تقنية المعلومات", nameEn: "📋 IT Project Management", icon: "fas fa-tasks",
+      projects: [
+        { img: "y.png", titleAr: "هدف التعلم (أ) : التحقيق في مبادئ ومنهجيات إدارة مشاريع تكنولوجيا المعلومات على النحو المستخدم في القطاع ", titleEn: "Learning Objective (A): To investigate the principles and methodologies of IT project management as used in the sector.",
+          descAr: "يتمحور هذا الهدف حول التطبيق العلمي لمهارات التفكير الحاسوبي الأربعة (التفكيك، التعرف على الأنماط، التجريد، وبناء الخوارزميات) لتفكيك مشكلات الأنظمة الإدارية المعقدة ومنع تضارب البيانات، حيث تم تطبيقها عملياً داخل التقرير لتنظيم منطق نظام إدارة المبيعات والمخزون في متجر التجزئة ونظام إدارة المكتبة بجميع أقسامه كالإعارة والإرجاع والبحث. كما يتناول هذا القسم تصنيف التطبيقات الحاسوبية وتحديد بيئة التشغيل الأنسب عبر اختيار التطبيقات المكتبية (Desktop Applications) لسرعتها وعدم حاجتها للإنترنت، مع إجراء مقارنة تقنية منظمة بين لغات البرمجة (C# و Java و VB.NET) من حيث طريقة صياغة المتغيرات، وأساليب الإدخال والإخراج، وبيان كيفية معالجة نفس المشكلة البرمجية باختلاف صيغة الكود (Syntax)، وينتهي التحليل بشرح مبادئ التصميم البرمجي الأساسية ككفاءة الأداء والموثوقية وقابلية النقل، وتقييم الأثر المباشر للتفكير الحاسوبي في رفع جودة التطبيقات ومنع أخطاء المستخدمين.",
+          descEn: "This objective focuses on the practical application of four computational thinking skills (deconstruction, pattern recognition, abstraction, and algorithm building) to resolve complex administrative system problems and prevent data conflicts. These skills were practically applied within the report to organize the logic of a retail store's sales and inventory management system and a library management system encompassing all its sections, such as lending, returns, and searching. This section also addresses the classification of computer applications and the selection of the most suitable operating environment by choosing desktop applications due to their speed and lack of internet dependency. A structured technical comparison is conducted between programming languages ​​(C#, Java, and VB.NET) in terms of variable design, input/output methods, and how the same programming problem is addressed with different syntaxes. The analysis concludes by explaining fundamental software design principles such as performance efficiency, reliability, and portability, and evaluating the direct impact of computational thinking on improving application quality and preventing user errors.",
+           },
+        { img: "yy.png", titleAr: "هدف التعلم (ب) : تنفيذ إجراءات البداية لمشروع من مشاريع تكنولوجيا المعلومات ", titleEn: "Learning objective (b): To implement the initial procedures for an IT project.",
+          descAr: "يهدف هذا القسم إلى التطبيق العملي لمرحلتي التحليل والتصميم ضمن دورة حياة تطوير البرمجيات (SDLC) لإنتاج تصميم نظام حاسوبي يلبي احتياجات عميل محدد وهي كلية طلابية تواجه صعوبة وعشوائية في إدارة نتائج البطولات يدويًا. يتضمن العمل حصر القيود والمتطلبات الوظيفية للنظام (مثل إضافة المشاركين، تسجيل الفعاليات، وحساب النقاط تلقائياً)، ورسم مخططات سير البيانات (Flowcharts) والمخططات السلكية (Wireframes) لواجهات البرنامج، علاوة على تغطية الجانب التشاركي من خلال توثيق عملية مراجعة التصميم الأولي مع الآخرين (الأقران والمستخدمين) لتوجيه التحسينات المقترحة لتبدو الواجهات باللغة العربية مدمجة وسهلة، مع تقديم مبررات تقنية لقرارات التصميم المتخذة؛ كاختيار المستندات والملفات النصية (TXT) لحفظ واسترجاع البيانات لتناسب حجم البرنامج الصغير، وتوضيح كيف تقود هذه القرارات إلى بناء حل برمي فعال ومستقر.",
+          descEn: "This section aims to practically apply the analysis and design phases of the Software Development Lifecycle (SDLC) to produce a computer system design that meets the needs of a specific client: a student college facing difficulties and inconsistencies in manually managing tournament results. The work includes identifying the system's functional constraints and requirements (such as adding participants, recording events, and automatically calculating points), drawing data flowcharts and wireframes for the program interfaces, and covering the collaborative aspect by documenting the initial design review process with others (peers and users) to guide proposed improvements for making the Arabic interfaces seamless and user-friendly. It also provides technical justifications for the design decisions made, such as choosing documents and text files (TXT) for data storage and retrieval to accommodate the small program size, and explains how these decisions lead to building an efficient and stable system solution.",
+           },
+        { img: "yyy.png", titleAr: "هدف التعلم (ج) : التخطيط لمشروع تكنولوجيا المعلومات وتنفيذه ومراقبتة والتحكم فيه ، باستخدام منهجية مناسبة ", titleEn: "Learning Objective (C): To plan, implement, monitor, and control an IT project, using an appropriate methodology.",
+          descAr: "ينتقل هذا الهدف إلى الجانب التنفيذي والتطبيقي عبر إنتاج وتطوير برنامج إدارة البطولات فعلياً بلغة C# في بيئة Visual Studio بالاعتماد على واجهات Windows Forms، وتوظيف المكتبات البرمجية الأساسية مثل (System.IO لحفظ البيانات و System.Linq لتسريع معالجة وترتيب المتصدرين)، يليه توثيق مرحلة اختبار البرنامج وتصحيحه (Testing) عبر حالات اختبار دقيقة، ومن ثم الانتقال بالنظام إلى نسخة ثانية مطورة ومحسنة تحتوي على ميزات برمجية ذكية كالبحث الفوري، منع تكرار الأسماء، وتصدير التقارير. ويشتمل هذا القسم أيضاً على تقييم نقدي شامل للتصميم والبرنامج المحسن يوضح نقاط القوة والضعف للأدوات والحلول المستخدمة، وينتهي بإبراز المسؤولية الفردية والإبداع والإدارة الذاتية الفعالة للطالبة عبر استخدام جداول تنظيم الوقت، والتعلم الذاتي لحل المشكلات التقنية، وابتكار حلول مرنة كاستخدام أداة DataGridView لعرض البيانات بشكل جدولي منظم وجذاب.",
+          descEn: "This objective then moves to the implementation and application phase by actually producing and developing a tournament management program in C# within the Visual Studio environment, relying on Windows Forms interfaces and employing essential software libraries such as System.IO for data storage and System.Linq for accelerating leaderboard processing and ranking. This is followed by documenting the program's testing and debugging phase through rigorous case studies, and then migrating the system to a second, improved version that includes smart software features such as instant search, name duplicate prevention, and report export. This section also includes a comprehensive critical evaluation of the design and improved program, highlighting the strengths and weaknesses of the tools and solutions used. Finally, it emphasizes the student's individual responsibility, creativity, and effective self-management through the use of time management schedules, self-learning to solve technical problems, and the development of flexible solutions such as using the DataGridView tool to present data in a structured and attractive tabular format.",
+           },
+        { img: "yyyy.png", titleAr: "هدف التعلم (د) : إغلاق المشروع من خلال التفكير في نجاح الاداء الشخصي و نتائج المشروع ", titleEn: "Learning objective (d): Closing the project by reflecting on the success of personal performance and project outcomes.",
+          descAr: "يستهدف هذا الجزء دراسة وفحص منهجيات وهياكل إدارة المشاريع البرمجية وتطبيقها عملياً على قطاعات حقيقية ومختلفة كقطاع التعليم، والاتصالات، والقطاع المصرفي لضمان تنظيم العمل وتحقيق الأهداف ضمن الوقت والتكلفة والجودة المطلوبة. يركز العمل هنا على تحليل ومقارنة الخصائص والهياكل التنظيمية لثلاث منهجيات رئيسية وهي: منهجية الشلال (Waterfall) التتابعية المناسبة للمشاريع ذات المتطلبات الثابتة مثل نظام إدارة البطولات، ومنهجية (Agile) المرنة القائمة على التطوير التدريجي والمستمر بناءً على ملاحظات المستخدمين، ومنهجية (PRINCE2) القائمة على الحوكمة وإدارة المخاطر والرقابة الإدارية الصارمة. وينتهي القسم بإصدار حكم مدعوم بالأدلة لتقييم كفاءة هذه المنهجيات، مع تقديم خطة تنفيذية مفصلة تشمل الجداول الزمنية، وحصر الموارد، وتوضيح السلوكيات المهنية والمهارات الإدارية المطبقة في المشروع كحل المشكلات، والتواصل، وتحمل المسؤولية، وإدارة الوقت.",
+          descEn: "This section aims to study and examine software project management methodologies and structures, applying them practically to diverse real-world sectors such as education, telecommunications, and banking. The goal is to ensure organized workflow and the achievement of objectives within the required time, budget, and quality standards. The work focuses on analyzing and comparing the characteristics and organizational structures of three main methodologies: the Waterfall methodology, a sequential approach suitable for projects with fixed requirements, such as tournament management systems; the Agile methodology, a flexible approach based on incremental and continuous development based on user feedback; and the PRINCE2 methodology, which emphasizes governance, risk management, and rigorous administrative controls. The section concludes with an evidence-based assessment of the effectiveness of these methodologies, along with a detailed implementation plan that includes timelines, resource allocation, and an outline of the professional behaviors and managerial skills required for the project, such as problem-solving, communication, accountability, and time management.",
+           }
+      ] },
+    { id: "ai", nameAr: " 🧠 الذكاء الاصطناعي | تطوير نموذج ذكاء اصطناعي للتنبؤ بطلبات القروض وتقليل المخاطر الائتمانية  ", nameEn: "🧠 Artificial Intelligence | Developing an artificial intelligence model to predict loan applications and reduce credit risk.", icon: "fas fa-brain",
+      projects: [
+        { img: "z.png", titleAr: "هدف التعلم (أ) : التحقيق في استخدامات وتطبيقات الذكاء الاصطناعي ", titleEn: "Learning objective (a): To investigate the uses and applications of artificial intelligence",
+          descAr: "يستهدف هذا التقرير تقديم دراسة تحليلية شاملة ومفصلة حول الدور الاستراتيجي لتقنيات الذكاء الاصطناعي (AI) في إحداث تحول جذري ضمن ثلاثة قطاعات حيوية رئيسية وهي: النقل والخدمات اللوجستية، الرعاية الصحية، والقطاع المالي. يركز التقرير على توضيح كيفية استغلال هذه التقنيات (مثل خوارزميات التنبؤ وأتمتة العمليات) لتحسين كفاءة الإدارة والعمليات اليومية، مع تقديم تقييم دقيق للمنافع والمكاسب المباشرة التي تعود على أصحاب المصلحة المتأثرين بالمنظومة، بما يشمل الشركات، الموظفين، العملاء، والجهات التنظيمية والحكومية. كما يناقش التقرير بعمق التحديات التشغيلية والمخاطر المصاحبة لتبني هذه الحلول الذكية في بيئات العمل الحديثة، مستعرضاً آليات إدارتها والحد من آثارها السلبية، ليختتم برؤية استشرافية لآفاق التطور المستقبلي لهذه التقنيات وفرص توسعها لضمان استدامة الأعمال ورفع جودة اتخاذ القرار.",
+          descEn: "This report aims to provide a comprehensive and detailed analysis of the strategic role of artificial intelligence (AI) technologies in transforming three key sectors: transportation and logistics, healthcare, and finance. The report focuses on how these technologies (such as predictive algorithms and process automation) can be leveraged to improve management efficiency and daily operations. It offers a precise assessment of the direct benefits and gains for stakeholders across the ecosystem, including businesses, employees, customers, and regulatory and governmental bodies. The report also delves into the operational challenges and risks associated with adopting these intelligent solutions in modern work environments, outlining mechanisms for managing and mitigating their negative impacts. Finally, it concludes with a forward-looking perspective on the future development of these technologies and their expansion opportunities to ensure business sustainability and enhance decision-making.",
+          },
+        { img: "zz.png", titleAr: "هدف التعلم (ب) : تخطيط حل الذكاء الاصطناعي وإعداده لتلبية احتياجات محددة ", titleEn: "Learning objective (b): To plan and prepare an AI solution to meet specific needs.",
+          descAr: "يستهدف هذا القسم تقديم توثيق برمي وهندسي متكامل لعملية بناء وتطوير حل الذكاء الاصطناعي المخصص للتنبؤ بقرارات الموافقة على القروض الائتمانية. تلخص الفقرة مرحلة جمع وإعداد البيانات من خلال تنظيف المدخلات (حذف 76 سجلاً مكرراً، ومعالجة 734 قيمة مفقودة، وإزالة 151 حالة شاذة باستخدام تقنية المدى الربيعي IQR)، تلاها مرحلة هندسة الميزات عبر توليد مؤشر المخاطرة المركب (risk\_score) لتحسين تمثيل البيانات ومصفوفة الارتباط. كما يشمل هذا الهدف توضيح آلية تقسيم البيانات إلى مجموعات (التدريب، التحقق، والاختبار) بنسب علمية دقيقة (70\% للتدريب و 15\% لكل من الاختبار والتحقق)، مع تطبيق خوارزمية الانحدار اللوجستي (Logistic\ Regression) كنموذج خطي أساسي، تلاها مقارنة واختبار خوارزميات بديلة وأكثر تعقيداً مثل الغابة العشوائية (Random\ Forest) للتحقق من كفاءة التقاط العلاقات غير الخطية، وتوثيق الأداء برمجياً عبر منصة Google Colab لضمان بناء نظام مالي مستقر وقابل للتطبيق العملي.",
+          descEn: "This section aims to provide comprehensive technical and engineering documentation for the development of an AI solution designed to predict credit approval decisions. It summarizes the data collection and preparation phase, which involved cleaning the inputs (removing 76 duplicate records, addressing 734 missing values, and eliminating 151 anomalies using IQR), followed by feature engineering through the generation of a composite risk score to improve data representation and correlation matrix. This objective also includes explaining the data segmentation process (training, validation, and testing) with precise scientific ratios (70% for training and 15% each for testing and validation), applying the Logistic Regression algorithm as the primary linear model. This was followed by comparing and testing alternative, more complex algorithms, such as Random Forest, to verify the efficiency of capturing nonlinear relationships. Finally, the performance was documented programmatically using the Google Colab platform to ensure the development of a stable and practical financial system.",
+           },
+        { img: "zzz.png", titleAr: "هدف التعلم (ج) : تطوير حل الذكاء الاصطناعي للوفاء باحتياجات محددة", titleEn: "Learning objective (c): To develop an AI solution to meet specific needs",
+          descAr: "يركز هذا القسم على إجراء تقييم تحليلي ونقدي شامل لمدى فعالية حل الذكاء الاصطناعي المطور ومقارنة أدائه الرقمي قبل وبعد عمليات التحسين بناءً على مقاييس نجاح رياضية صارمة تشمل: الدقة (Accuracy)، والمساحة تحت منحنى الخصائص (AUC). يوثق هذا الهدف النجاح في رفع دقة النموذج بمقدار تجاوز الحد المستهدف (0.005)؛ حيث ارتفعت الدقة من 0.8313 إلى 0.8394، مما يثبت علمياً أن معالجة البيانات وإزالة القيم الشاذة لم تكن عشوائية بل أدت إلى تحسين حقيقي واستقرار في الأداء. علاوة على ذلك، يتضمن هذا الهدف مراجعة نقدية للقيود والعيوب التقنية، متمثلة في الاعتماد على بيانات صناعية موّلدة قد لا تحاكي تعقيدات السوق الفعلي وتزيد من مخاطر التحيز، والحدود الرياضية للنموذج الخطي في التعامل مع العلاقات غير الخطية المتداخلة، مما يربط نقاط القوة والضعف بالفرضيات الأصلية للمشروع ويقدم حكماً تقييمياً نهائياً حول جاهزية النموذج للاعتماد المصرفي وتقليل المخاطر المالية.",
+          descEn: "This section focuses on conducting a comprehensive analytical and critical evaluation of the effectiveness of the developed AI solution and comparing its digital performance before and after optimization processes based on rigorous mathematical success metrics, including accuracy and the area under the characteristic curve (AUC). This objective documents the success in increasing the model's accuracy by exceeding the target limit (0.005), from 0.8313 to 0.8394. This scientifically demonstrates that data processing and outlier removal were not arbitrary but resulted in genuine performance improvement and stability. Furthermore, this objective includes a critical review of the technical limitations and shortcomings, namely the reliance on generated industry data, which may not accurately reflect the complexities of the actual market and increases the risk of bias, and the mathematical limitations of the linear model in handling intersecting nonlinear relationships. This relates the strengths and weaknesses to the project's original assumptions and provides a final evaluative judgment on the model's readiness for bank adoption and its ability to mitigate financial risks.",
+           }
+      ] }
+  ];
+
+  let currentLang = 'ar';
+
+  function renderSpecializations() {
+    const container = document.getElementById('specGridContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    specializations.forEach((spec, index) => {
+      const title = currentLang === 'ar' ? spec.nameAr : spec.nameEn;
+      const accordion = document.createElement('div');
+      accordion.className = 'spec-accordion';
+      accordion.setAttribute('data-aos', 'fade-up');
+      accordion.innerHTML = `
+        <div class="spec-header" data-idx="${index}">
+          <div class="spec-title"><i class="${spec.icon}"></i><span>${title}</span></div>
+          <i class="fas fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="spec-content" id="content-${index}">
+          <div class="projects-container" id="projects-${index}"></div>
+        </div>
+      `;
+      container.appendChild(accordion);
+      const projectsContainer = document.getElementById(`projects-${index}`);
+      spec.projects.forEach(proj => {
+        const projTitle = currentLang === 'ar' ? proj.titleAr : proj.titleEn;
+        const projDesc = currentLang === 'ar' ? proj.descAr : proj.descEn;
+        const projectDiv = document.createElement('div');
+        projectDiv.className = 'project-detailed';
+        projectDiv.innerHTML = `<img src="${proj.img}" alt="${projTitle}"><div class="project-details"><h4>${projTitle}</h4><p>${projDesc}</p></div>`;
+        projectsContainer.appendChild(projectDiv);
+      });
+      const header = accordion.querySelector('.spec-header');
+      const content = accordion.querySelector('.spec-content');
+      header.addEventListener('click', () => {
+        const isActive = header.classList.contains('active');
+        document.querySelectorAll('.spec-header').forEach(h => h.classList.remove('active'));
+        document.querySelectorAll('.spec-content').forEach(c => c.classList.remove('show'));
+        if (!isActive) { header.classList.add('active'); content.classList.add('show'); }
+      });
+    });
+  }
+
+  // Typing effect
+  const roles = ["خريجة تقنية معلومات", "مطورة مواقع ويب", "متحمسة للتكنولوجيا", "IT Graduate", "Web Developer"];
+  let roleIndex = 0, charIndex = 0;
+  const typingElement = document.querySelector(".typing");
+  function typeEffect() {
+    if (charIndex < roles[roleIndex].length) {
+      typingElement.textContent += roles[roleIndex].charAt(charIndex);
+      charIndex++;
+      setTimeout(typeEffect, 80);
+    } else { setTimeout(() => eraseEffect(), 2000); }
+  }
+  function eraseEffect() {
+    if (charIndex > 0) {
+      typingElement.textContent = roles[roleIndex].substring(0, charIndex-1);
+      charIndex--;
+      setTimeout(eraseEffect, 40);
+    } else { roleIndex = (roleIndex + 1) % roles.length; setTimeout(typeEffect, 200); }
+  }
+  typeEffect();
+
+  // Dark mode
+  const darkToggle = document.getElementById('darkModeToggle');
+  const body = document.body;
+  if (localStorage.getItem('darkMode') === 'enabled') { body.classList.add('dark'); darkToggle.innerHTML = '<i class="fas fa-sun"></i>'; }
+  darkToggle.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    if (body.classList.contains('dark')) { localStorage.setItem('darkMode', 'enabled'); darkToggle.innerHTML = '<i class="fas fa-sun"></i>'; }
+    else { localStorage.setItem('darkMode', 'disabled'); darkToggle.innerHTML = '<i class="fas fa-moon"></i>'; }
+  });
+
+  // Language Toggle
+  const langToggle = document.getElementById('langToggle');
+  function setLanguage(lang) {
+    currentLang = lang;
+    if (lang === 'ar') {
+      document.documentElement.dir = 'rtl';
+      document.getElementById('nameTitle').innerHTML = 'شادن العمري | Shaden Al-omari';
+      document.getElementById('bioText').innerHTML = 'حاصلة على شهادة دبلوم Pearson BTEC International المستوى 3 في تكنولوجيا المعلومات';
+      document.getElementById('exploreBtn').innerHTML = '✨ استكشف تخصصاتي';
+      document.getElementById('contactBtn').innerHTML = '📄 تواصل معي';
+      document.getElementById('projectsTitle').innerHTML = '📂 تخصصاتي | My Specializations';
+      document.getElementById('galleryTitle').innerHTML = '📸 معرض الذكريات | Memories Gallery';
+      document.getElementById('partyTitle').innerHTML = '🎉 حفل التخرج | Grad Party 2026';
+      document.getElementById('contactTitle').innerHTML = '📫 تواصل معي | Connect with Me';
+      document.getElementById('footerText').innerHTML = '© 2026 شادن العمري — خريجة تقنية معلومات. صُمم بحب 💜';
+      document.getElementById('dateLabel').innerHTML = 'التاريخ:'; document.getElementById('timeLabel').innerHTML = 'الوقت:'; document.getElementById('venueLabel').innerHTML = 'المكان:';
+      langToggle.innerHTML = '<i class="fas fa-globe"></i> EN';
+      document.querySelectorAll('.nav-links a').forEach(link => { const arText = link.getAttribute('data-ar'); if (arText) link.innerText = arText; });
+    } else {
+      document.documentElement.dir = 'ltr';
+      document.getElementById('nameTitle').innerHTML = 'Shaden Al-omari';
+      document.getElementById('bioText').innerHTML = 'Pearson BTEC International Level 3 Diploma in Information Technology';
+      document.getElementById('exploreBtn').innerHTML = '✨ Explore My Specializations';
+      document.getElementById('contactBtn').innerHTML = '📄 Contact Me';
+      document.getElementById('projectsTitle').innerHTML = '📂 My Specializations';
+      document.getElementById('galleryTitle').innerHTML = '📸 Memories Gallery';
+      document.getElementById('partyTitle').innerHTML = '🎉 Grad Party 2026';
+      document.getElementById('contactTitle').innerHTML = '📫 Connect with Me';
+      document.getElementById('footerText').innerHTML = '© 2026 Shaden Al-omari — IT Graduate. Made with 💜';
+      document.getElementById('dateLabel').innerHTML = 'Date:'; document.getElementById('timeLabel').innerHTML = 'Time:'; document.getElementById('venueLabel').innerHTML = 'Venue:';
+      langToggle.innerHTML = '<i class="fas fa-globe"></i> AR';
+      document.querySelectorAll('.nav-links a').forEach(link => { const enText = link.getAttribute('data-en'); if (enText) link.innerText = enText; });
+    }
+    renderSpecializations();
+  }
+  langToggle.addEventListener('click', () => { setLanguage(currentLang === 'ar' ? 'en' : 'ar'); });
+  setLanguage('ar');
+
+  // Countdown for May 21, 2026 at 9:00 AM
+  const partyDate = new Date("May 21, 2026 09:00:00").getTime();
+  const countdownElem = document.getElementById('countdownTimer');
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = partyDate - now;
+    if (distance < 0) { countdownElem.innerHTML = "🎉 حفل التخرج الآن! 🎉"; return; }
+    const days = Math.floor(distance / (1000*60*60*24));
+    const hours = Math.floor((distance % (86400000)) / (3600000));
+    const minutes = Math.floor((distance % 3600000) / 60000);
+    const seconds = Math.floor((distance % 60000) / 1000);
+    countdownElem.innerHTML = `${days} يوم ${hours} س ${minutes} د ${seconds} ث`;
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Gallery
+  const galleryPics = ["rrr.png", "rtrt.jpg", "m.jpg", "mm.jpg", "mmm.jpg","jj.jpg","o.png","oo.png","ooo.png","oooo.png","ooooo.png","c1.png","c2.png","x1.png","xx1.png"];
+  const galleryGrid = document.getElementById('galleryGrid');
+  if (galleryGrid) { galleryGrid.innerHTML = galleryPics.map(url => `<img src="${url}" class="gallery-img">`).join(''); }
+
+  // Lightbox
+  const modal = document.getElementById('lightboxModal');
+  const modalImg = document.getElementById('modalImg');
+  const closeModal = document.querySelector('.close-modal');
+  document.addEventListener('click', (e) => { if (e.target.classList && e.target.classList.contains('gallery-img')) { modal.style.display = 'flex'; modalImg.src = e.target.src; } });
+  if (closeModal) closeModal.addEventListener('click', () => modal.style.display = 'none');
+  if (modal) modal.addEventListener('click', (e) => { if(e.target === modal) modal.style.display = 'none'; });
+
+  // Back to top
+  const backTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => { if(window.scrollY > 400) backTop.classList.add('show'); else backTop.classList.remove('show'); });
+  backTop.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // Surprise button
+  const memories = ["🎉 أول مرة حللت خطأ برمجي بعد 3 ساعات! بكيت فرحاً.", "👯‍♀️ جلسات الدراسة ليلاً مع الأصدقاء والقهوة بلا نهاية.", "🏆 المشاركة في مسابقة Cyber Kingdom!", "🎓 لحظة استلام قبعة التخرج — حلم تحقق.", "🌟 تصميم أول موقع ويب كامل بمفردي كان فخراً كبيراً.", "☕ كوب القهوة الذي أنقذني خلال ليلة التسليم النهائي."];
+  const surpriseBtn = document.getElementById('surpriseBtn');
+  if (surpriseBtn) {
+    surpriseBtn.addEventListener('click', () => {
+      const randomMemory = memories[Math.floor(Math.random() * memories.length)];
+      const surpriseDiv = document.getElementById('surpriseMessage');
+      surpriseDiv.innerHTML = `<div class="surprise-box">✨ ${randomMemory} ✨</div>`;
+      setTimeout(() => { surpriseDiv.innerHTML = ''; }, 5000);
+    });
+  }
+
+  // LinkedIn link
+  document.getElementById('linkedinLink')?.addEventListener('click', (e) => { e.preventDefault(); alert("🔗 سيتم إضافة رابط LinkedIn الخاص بك قريباً"); });
+
+  // Smooth scroll
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if(targetId && targetId !== '#') { e.preventDefault(); const target = document.querySelector(targetId); if(target) target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
